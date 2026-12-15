@@ -1,0 +1,35 @@
+h1 {
+    color: teal;
+}
+table,th,td{
+border: 1px solid teal;
+}
+table {
+    border-collapse: collapse;
+    margin-top:20px;
+}
+th,td{
+    padding:10px;
+}
+th{
+    background-color:teal;
+    color:white;
+
+}
+input, button {
+    padding: 8px;
+}
+button {
+    background-color: teal;
+    color: white;
+    cursor: pointer;
+}
+.error {
+    color: red;
+}
+.success {
+    color: green;
+}
+.search {
+    margin-top: 20px;
+}

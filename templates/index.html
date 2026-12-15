@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>User Management</title>
+</head>
+<body>
+    <h1>
+        User Management Web Application
+    </h1>
+   <form method="POST" action="/">
+    <input type="text" name="name" placeholder="Enter name" required>
+    <input type="email" name="email" placeholder="Enter email" required>
+    <button type="submit">Add User</button>
+    </form>
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    
+    {% endif %}
+    {% for message in get_flashed_messages() %}
+    <p class="success">{{ message }}</p>
+    {% endfor %}
+    <form method="GET" action="/" class="search">
+    <input type="text" name="q" placeholder="Search by name" value="{{ q or '' }}">
+    <button type="submit">Search</button>
+    <a href="/">Clear</a>
+</form>
+    {% if people %}
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Action</th>
+    </tr>
+    {% for user in people %}
+    <tr>
+        <td>{{ user[0] }}</td>
+        <td>{{ user[1] }}</td>
+        <td>{{ user[2] }}</td>
+        <td><a href="/edit/{{ user[0] }}">Edit</a> | <a href="/delete/{{ user[0] }}">Delete</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No users yet.</p>
+{% endif %}
+
+</body>
+</html>
