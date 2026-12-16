@@ -1,3 +1,4 @@
+from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 from flask import Flask, render_template, request, redirect, flash
 
@@ -65,6 +66,26 @@ def edit(user_id):
     user = conn.execute("SELECT * FROM Users WHERE id=?", (user_id,)).fetchone()
     conn.close()
     return render_template("edit.html", user=user)
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        username = request.form["username"].strip()
+        password = request.form["password"]
+
+        hashed = generate_password_hash(password)   # scramble the password
+
+        conn = sqlite3.connect("database.db")
+        try:
+            conn.execute("INSERT INTO accounts(username, password) VALUES(?, ?)", (username, hashed))
+            conn.commit()
+        except sqlite3.IntegrityError:               # username already taken (UNIQUE)
+            conn.close()
+            return render_template("register.html", error="Username already exists.")
+        conn.close()
+        flash("Account created. Please log in.")
+        return redirect("/")
+    return render_template("register.html")
 
 
 if __name__ == "__main__":
