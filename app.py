@@ -1,7 +1,6 @@
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
-from flask import Flask, render_template, request, redirect, flash
-
+from flask import Flask, render_template, request, redirect, flash, session
 app = Flask(__name__)
 app.secret_key = "any-random-text-here"
 
@@ -87,6 +86,38 @@ def register():
         return redirect("/")
     return render_template("register.html")
 
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        username = request.form["username"].strip()
+        password = request.form["password"]
+
+        conn = sqlite3.connect("database.db")
+    
+        account = conn.execute("SELECT * FROM accounts WHERE username=?", (username,)).fetchone()
+        conn.close()
+
+        
+        if account and check_password_hash(account[2], password):
+            session["user_id"] = account[0]
+            session["username"] = account[1]
+            return redirect("/dashboard")          # test only, replaced in the next step
+        else:
+            return render_template("login.html", error="Invalid username or password.")
+
+    return render_template("login.html")
+
+@app.route("/dashboard")
+def dashboard():
+    if "username" not in session:          # no wristband, so back to login
+        return redirect("/login")
+    return render_template("dashboard.html", username=session["username"])  
+
+@app.route("/logout")
+def logout():
+    session.clear()            # remove the "wristband"
+    flash("You have been logged out.")
+    return redirect("/login")
 
 if __name__ == "__main__":
     app.run(debug=True)
