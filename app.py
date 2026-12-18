@@ -83,7 +83,7 @@ def register():
             return render_template("register.html", error="Username already exists.")
         conn.close()
         flash("Account created. Please log in.")
-        return redirect("/")
+        return redirect("/login")
     return render_template("register.html")
 
 @app.route("/login", methods=["GET", "POST"])
