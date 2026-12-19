@@ -7,6 +7,8 @@ app.secret_key = "any-random-text-here"
 
 @app.route("/", methods=["GET", "POST"])
 def home():
+    if "username" not in session:
+        return redirect("/login")
     if request.method == "POST":
         name = request.form["name"].strip()
         email = request.form["email"].strip().lower()
@@ -41,6 +43,8 @@ def home():
 
 @app.route("/delete/<int:user_id>")
 def delete(user_id):
+    if "username" not in session:
+        return redirect("/login")
     conn = sqlite3.connect("database.db")
     conn.execute("DELETE FROM Users WHERE id=?", (user_id,))
     conn.commit()
@@ -51,6 +55,8 @@ def delete(user_id):
 
 @app.route("/edit/<int:user_id>", methods=["GET", "POST"])
 def edit(user_id):
+    if "username" not in session:
+        return redirect("/login")
     if request.method == "POST":
         name = request.form["name"].strip()
         email = request.form["email"].strip().lower()
@@ -61,7 +67,7 @@ def edit(user_id):
         flash("User updated.")
         return redirect("/")
 
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect("database.db")  
     user = conn.execute("SELECT * FROM Users WHERE id=?", (user_id,)).fetchone()
     conn.close()
     return render_template("edit.html", user=user)
