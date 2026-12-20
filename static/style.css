@@ -1,35 +1,115 @@
+/* Page background and font */
+html {
+    background-color: #eef5f5;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #2d3436;
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Headings */
 h1 {
     color: teal;
+    margin-top: 0;
+    font-size: 28px;
 }
-table,th,td{
-border: 1px solid teal;
-}
-table {
-    border-collapse: collapse;
-    margin-top:20px;
-}
-th,td{
-    padding:10px;
-}
-th{
-    background-color:teal;
-    color:white;
 
+/* Inputs */
+input {
+    padding: 10px 12px;
+    border: 1px solid #ccd6d6;
+    border-radius: 6px;
+    font-size: 14px;
+    margin: 4px 4px 4px 0;
 }
-input, button {
-    padding: 8px;
+
+input:focus {
+    outline: none;
+    border-color: teal;
+    box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.15);
 }
+
+/* Buttons */
 button {
+    padding: 10px 18px;
     background-color: teal;
     color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
     cursor: pointer;
 }
+
+button:hover {
+    background-color: #006666;
+}
+
+/* Links */
+a {
+    color: teal;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a[href^="/delete"] {
+    color: #d63031;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    background-color: teal;
+    color: white;
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e3eaea;
+}
+
+tr:nth-child(even) td {
+    background-color: #f5fafa;
+}
+
+tr:hover td {
+    background-color: #e8f4f4;
+}
+
+/* Messages */
 .error {
-    color: red;
+    color: #d63031;
+    background-color: #fdecea;
+    padding: 10px 12px;
+    border-radius: 6px;
 }
+
 .success {
-    color: green;
+    color: #1e7e34;
+    background-color: #e6f4ea;
+    padding: 10px 12px;
+    border-radius: 6px;
 }
+
+/* Search bar */
 .search {
     margin-top: 20px;
 }
