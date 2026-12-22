@@ -74,9 +74,18 @@ def edit(user_id):
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
+    if "username" in session:
+        return redirect("/dashboard")
     if request.method == "POST":
         username = request.form["username"].strip()
         password = request.form["password"]
+
+        confirm = request.form["confirm"]
+
+        if len(password) < 6:
+            return render_template("register.html", error="Password must be at least 6 characters.")
+        if password != confirm:
+            return render_template("register.html", error="Passwords do not match.")
 
         hashed = generate_password_hash(password)   # scramble the password
 
@@ -94,6 +103,8 @@ def register():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    if "username" in session:
+        return redirect("/dashboard")
     if request.method == "POST":
         username = request.form["username"].strip()
         password = request.form["password"]
